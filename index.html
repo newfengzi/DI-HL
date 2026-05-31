@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DN详情 - DI HL处理</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="dn-titlebar" aria-label="DN概要">
+        <div class="titlebar-left">
+          <span class="page-name">DN详情</span>
+          <span class="divider"></span>
+          <span class="field-label">DN单号</span>
+          <strong>DN-2026-0529-018</strong>
+          <span class="divider"></span>
+          <span class="field-label">Title</span>
+          <strong class="title-text">DI HL Pad Shift 异常闭环处理</strong>
+        </div>
+        <div class="titlebar-right">
+          <span class="chip chip-danger">High</span>
+          <span class="chip chip-primary" id="currentNodeChip">当前节点: 6 Check Monitor Data</span>
+          <button class="ghost-button" id="refreshButton" type="button">刷新</button>
+        </div>
+      </section>
+
+      <section class="card workflow-card" aria-labelledby="workflowTitle">
+        <div class="section-head compact">
+          <div>
+            <h1 id="workflowTitle">DI HL处理进度</h1>
+            <p>蓝色为当前节点，绿色为已走过节点，橙色为返工路径。</p>
+          </div>
+          <div class="legend">
+            <span><i class="legend-done"></i>已走过</span>
+            <span><i class="legend-current"></i>当前</span>
+            <span><i class="legend-future"></i>未开始</span>
+            <span><i class="legend-return"></i>返工</span>
+          </div>
+        </div>
+        <div class="workflow-map" id="workflowMap"></div>
+      </section>
+
+      <section class="middle-grid">
+        <article class="card data-card">
+          <div class="tabs" role="tablist" aria-label="DN数据">
+            <button class="tab active" data-data-tab="leading" type="button">Leading lot</button>
+            <button class="tab" data-data-tab="sameDn" type="button">相同DN单子</button>
+          </div>
+          <div id="dataTabContent"></div>
+        </article>
+
+        <article class="card action-card">
+          <div class="tabs" role="tablist" aria-label="处理信息">
+            <button class="tab active" data-info-tab="action" type="button">操作处理</button>
+            <button class="tab" data-info-tab="records" type="button">执行记录 <span id="recordCount">12</span></button>
+          </div>
+          <div id="infoTabContent"></div>
+        </article>
+      </section>
+
+      <section class="card embedded-shell" aria-labelledby="embeddedTitle">
+        <div class="embedded-header">
+          <div>
+            <h2 id="embeddedTitle">内嵌DN页面</h2>
+            <p>DN详情数据、lot列表、defect map、过站信息与图表。</p>
+          </div>
+          <div class="embedded-tools">
+            <button class="tool-button active" type="button">DN Detail</button>
+            <button class="tool-button" type="button">Lot Trace</button>
+            <button class="tool-button" type="button">Defect Chart</button>
+          </div>
+        </div>
+        <div class="embedded-frame">
+          <section class="dn-widget full-row">
+            <div class="widget-head">
+              <h3>DN Title</h3>
+              <span>Module 1</span>
+            </div>
+            <div class="dn-summary">
+              <strong>DN-2026-0529-018 | DI HL Pad Shift 异常闭环处理</strong>
+              <span>Product: PDU-4821</span>
+              <span>Station: DI-3</span>
+              <span>Created: 2026-05-29 09:18</span>
+              <span>Owner: Wang Min</span>
+            </div>
+          </section>
+
+          <section class="dn-widget full-row">
+            <div class="widget-head">
+              <h3>DI Lot List</h3>
+              <span>Module 2</span>
+            </div>
+            <table class="mini-table">
+              <thead>
+                <tr><th>Lot ID</th><th>Wafer</th><th>Qty</th><th>Tool</th><th>Status</th><th>Monitor Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>PDU4821-L08</td><td>W01-W25</td><td>120</td><td>DI-03 / CH-B</td><td><span class="status hold">Hold</span></td><td>Abnormal</td></tr>
+                <tr><td>PDU4821-L09</td><td>W01-W25</td><td>118</td><td>DI-03 / CH-B</td><td><span class="status review">Review</span></td><td>Pending</td></tr>
+                <tr><td>PDU4821-L10</td><td>W01-W25</td><td>122</td><td>DI-04 / CH-A</td><td><span class="status pass">Release</span></td><td>Pass</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="dn-widget">
+            <div class="widget-head">
+              <h3>Defect Map 和 Defect 影像图</h3>
+              <span>Module 3</span>
+            </div>
+            <div class="defect-area">
+              <div>
+                <h4>Defect Map</h4>
+                <div class="wafer-map" aria-label="Defect map"></div>
+              </div>
+              <div>
+                <h4>Defect 影像图</h4>
+                <div class="defect-image">
+                  <span class="scan-line"></span>
+                  <b></b>
+                  <small>Pad Shift / 42um</small>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dn-widget">
+            <div class="widget-head">
+              <h3>Lot 过站信息</h3>
+              <span>Module 4</span>
+            </div>
+            <table class="mini-table route-table">
+              <thead>
+                <tr><th>Step</th><th>Tool/Chamber</th><th>In Time</th><th>Out Time</th><th>Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Clean</td><td>CLN-02 / A</td><td>05-29 05:10</td><td>05-29 05:44</td><td>OK</td></tr>
+                <tr><td>DI</td><td>DI-03 / B</td><td>05-29 06:08</td><td>05-29 06:41</td><td>NG</td></tr>
+                <tr><td>Monitor</td><td>MON-01 / C</td><td>05-29 07:12</td><td>05-29 08:03</td><td>Check</td></tr>
+                <tr><td>QE Review</td><td>Review Desk</td><td>05-29 08:20</td><td>-</td><td>Open</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="dn-widget">
+            <div class="widget-head">
+              <h3>Defect Item Count Chart</h3>
+              <span>Module 5</span>
+            </div>
+            <div class="bar-chart" aria-label="Defect Item Count Chart">
+              <div style="--value: 88"><span>Pad Shift</span></div>
+              <div style="--value: 46"><span>Particle</span></div>
+              <div style="--value: 34"><span>Scratch</span></div>
+              <div style="--value: 22"><span>Bridge</span></div>
+              <div style="--value: 16"><span>Missing</span></div>
+            </div>
+          </section>
+
+          <section class="dn-widget">
+            <div class="widget-head">
+              <h3>对应的Item Chart</h3>
+              <span>Module 6</span>
+            </div>
+            <div class="line-chart" aria-label="Item Chart">
+              <svg viewBox="0 0 360 150" role="img" aria-label="Pad Shift trend">
+                <polyline points="20,106 76,88 132,94 188,52 244,64 300,28 340,38" fill="none" stroke="#1d6fd8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="20,122 76,112 132,116 188,100 244,102 300,92 340,84" fill="none" stroke="#20bfd3" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"></polyline>
+                <g fill="#1d6fd8">
+                  <circle cx="20" cy="106" r="5"></circle><circle cx="76" cy="88" r="5"></circle><circle cx="132" cy="94" r="5"></circle><circle cx="188" cy="52" r="5"></circle><circle cx="244" cy="64" r="5"></circle><circle cx="300" cy="28" r="5"></circle><circle cx="340" cy="38" r="5"></circle>
+                </g>
+              </svg>
+              <div class="chart-legend"><span>Pad Shift</span><span>Control Limit</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
